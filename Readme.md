@@ -165,7 +165,6 @@ pipeline(
 3. **Backpressure**: Automatic flow control prevents memory overflow
 4. **Composability**: Chain operations without intermediate storage
 
-```
 
 ### Other Use Cases
 - **File Processing**: CSV parsing, log analysis
