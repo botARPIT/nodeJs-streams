@@ -165,24 +165,6 @@ pipeline(
 3. **Backpressure**: Automatic flow control prevents memory overflow
 4. **Composability**: Chain operations without intermediate storage
 
-## 🎯 Real-World Applications
-
-### For System Monitoring (Your Use Case)
-```javascript
-// Efficient log writing
-const logStream = fs.createWriteStream('./metrics.log', { flags: 'a' })
-const metricsTransform = new Transform({
-    transform(chunk, encoding, callback) {
-        const formatted = JSON.stringify({
-            ...JSON.parse(chunk),
-            timestamp: new Date().toISOString()
-        }) + '\n'
-        callback(null, formatted)
-    }
-})
-
-// Pipeline: metrics → format → file
-pipeline(metricsSource, metricsTransform, logStream, handleError)
 ```
 
 ### Other Use Cases
@@ -197,20 +179,6 @@ pipeline(metricsSource, metricsTransform, logStream, handleError)
 2. **Error Handling**: Implement error handlers to prevent crashes
 3. **Backpressure**: Don't ignore `write()` return values
 4. **Stream Cleanup**: Properly destroy streams when done
-
-## 🔍 Advanced Topics to Explore Next
-
-- **Async Iterators**: Modern alternative to streams
-- **Stream Composition**: Complex multi-stream pipelines
-- **Custom Stream Classes**: Extending base stream classes
-- **Performance Monitoring**: Measuring stream throughput
-- **Stream Testing**: Unit testing stream operations
-
-## 📚 Resources
-
-- [Node.js Streams Documentation](https://nodejs.org/api/stream.html)
-- [Stream Handbook](https://github.com/substack/stream-handbook)
-- [Understanding Streams](https://nodejs.dev/learn/nodejs-streams)
 
 ## 🚀 Next Steps
 
